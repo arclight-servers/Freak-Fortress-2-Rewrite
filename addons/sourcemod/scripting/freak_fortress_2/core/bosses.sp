@@ -2138,14 +2138,13 @@ void Bosses_SetSpeed(int client)
 		{
 			// Get the slowest class, eg. lastman scout will speed up the boss
 			
-			maxspeed += 70.0;
-			float lowest = maxspeed;
+			float lowest = maxspeed + 140.0;
 			int team = GetClientTeam(client);
 			for(int target = 1; target <= MaxClients; target++)
 			{
 				if(target != client && IsClientInGame(target) && IsPlayerAlive(target) && GetClientTeam(target) != team)
 				{
-					float sped = GetDefaultClassSpeed(TF2_GetPlayerClass(target)) * 1.075;
+					float sped = GetDefaultClassSpeed(TF2_GetPlayerClass(target)) * 1.15;
 					if(sped < lowest)
 						lowest = sped;
 				}
