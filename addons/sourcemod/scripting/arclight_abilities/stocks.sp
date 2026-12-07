@@ -1233,7 +1233,7 @@ float GetFormula(ConfigData cfg, const char[] key, int players, float defaul = 0
 	if(!cfg.GetString(key, buffer, sizeof(buffer)))
 		return defaul;
 	
-	return ParseExpr(buffer, Formula_BasicValue, players);
+	return ParseExpr(buffer, Formula_BasicValue, float(players));
 }
 
 void Formula_BasicValue(const char[] var_name, int var_name_len, float &f, any data)
