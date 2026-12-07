@@ -267,7 +267,6 @@ public void TF2_OnConditionAdded(int client, TFCond condition)
 
 public void TF2_OnConditionRemoved(int client, TFCond condition)
 {
-	Demopan_ConditionRemoved(client, condition);
 	Gordon_ConditionRemoved(client, condition);
 }
 
@@ -276,6 +275,7 @@ public void FF2R_OnBossCreated(int client, BossData cfg, bool setup)
 	if(!BossTimers[client])
 		BossTimers[client] = new ArrayList();
 	
+	Demopan_BossCreated(client, cfg);
 	Glitched_BossCreated(client, cfg, setup);
 	Gordon_BossCreated(client, cfg);
 	Noelle_BossCreated(client, cfg, setup);
@@ -294,6 +294,7 @@ public void FF2R_OnBossEquipped(int client, bool weapons)
 
 public void FF2R_OnBossRemoved(int client)
 {
+	Demopan_BossRemoved(client);
 	Glitched_BossRemoved(client);
 	Gordon_BossRemoved(client);
 	Noelle_BossRemoved(client);
